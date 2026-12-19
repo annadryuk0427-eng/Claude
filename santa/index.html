@@ -55,6 +55,17 @@ h2{font:400 clamp(28px,4vw,40px)/1.05 Lobster,Georgia,serif;margin:0 0 6px}
 .card .btns{justify-content:center}
 .card .btn.ghost{color:#1d2a24;border-color:#1d2a2440}
 .x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;color:#1d2a24;border-radius:50%}
+.deals{background:var(--bg)}
+.dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px;margin-top:8px}
+.d{background:var(--snow);color:#1d2a24;border-radius:14px;padding:18px 18px 14px;display:flex;flex-direction:column;gap:8px;border-top:8px solid var(--red)}
+.d h3{margin:0;font-size:19px}
+.d .of{margin:0;font-weight:700;font-size:20px;color:var(--red)}
+.d .cn{margin:0;font-size:15px;color:#3c4a43}
+.d .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:auto;padding-top:6px}
+.d code{font:700 17px/1 ui-monospace,monospace;background:#f2c14e44;color:#4a3300;padding:10px 12px;border-radius:8px}
+.d .cp{min-height:44px;padding:0 14px;border-radius:99px;border:2px solid #1d2a2440;background:none;color:#1d2a24;font-weight:700}
+.d a{color:#1f4f86;font-size:15px}
+.note{color:var(--soft);font-size:14px;margin:18px 0 0}
 footer{background:var(--deep);color:var(--soft);text-align:center;font-size:14px;padding-bottom:32px}
 @media(max-width:720px){header .wrap{grid-template-columns:1fr}svg.tree{max-height:300px}.grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px}}
 </style>
@@ -98,6 +109,14 @@ footer{background:var(--deep);color:var(--soft);text-align:center;font-size:14px
     <div class="grid" id="grid"></div>
   </div>
 </main>
+<section class="band deals">
+  <div class="wrap">
+    <h2>Справжні знижки в Україні</h2>
+    <p class="hint">Матеріальні подарунки від Санти: промокоди та акції, які я знайшла в інтернеті 19 грудня 2026.</p>
+    <div class="dl" id="deals"></div>
+    <p class="note">Дані взято з сайтів-агрегаторів промокодів, і я не перевіряла їх на касі. Коди часто діють лише для нових клієнтів або спливають раніше, ніж обіцяно. Перед оплатою перевір знижку в кошику й умови на сторінці-джерелі.</p>
+  </div>
+</section>
 <footer class="band">З Різдвом і Новим роком! Твій Санта на сьогодні.</footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="gn">
@@ -244,6 +263,19 @@ $('reset').onclick=()=>{open.clear();save();draw()};
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`Подарунок №${cur+1}: ${G[cur][1]}`);$('copy').textContent='Скопійовано'}catch(e){$('copy').textContent='Не вдалося'}setTimeout(()=>$('copy').textContent='Скопіювати',1500)};
 addEventListener('claude:export',e=>e.detail.setRows('#grid',G.map((g,i)=>({'№':String(i+1),'Тип':g[0],'Подарунок':g[1],'Відкрито':open.has(i)?'так':'ні'}))));
 $('snow').innerHTML=Array.from({length:40},()=>`<span style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s;width:${3+Math.random()*5|0}px;height:${3+Math.random()*5|0}px"></span>`).join('');
+const D=[
+["iHerb","−20% на перше замовлення","NEW20","Для нових клієнтів. Є також EU15N на −15%.","https://badseller.net/discounts/iherb"],
+["Notino.ua","−20% у застосунку","","Замовлення від 500 грн. Не діє на Hermès, Dior і Guerlain. Код дивись у джерелі.","https://www.promokod.com.ua/shop/notino.ua"],
+["Bolt Food","−30% на перше замовлення","","Максимум 167 грн знижки. Діє 14 днів після активації в профілі. Код дивись у джерелі.","https://www.liga.net/promocode/ua/shops/bolt-eu"],
+["Glovo","Різдвяно-новорічний розпродаж","","Знижки вже активовані в застосунку, промокод не потрібен.","https://www.promokod.com.ua/shop/glovoapp.com"],
+["Tickets.ua","−3% на всі квитки","","До 31.12.2026. Код дивись у джерелі.","https://www.promokod.com.ua/shop/tickets.ua"],
+["Click.ua","−3%","CLICK3","За деякими джерелами, лише на обрані товари.","https://badseller.net/discounts/click"],
+["AliExpress","Купони від $3","","Наприклад, $3 від $29. Діють до 31.12.2026. Повний список у джерелі.","https://aliexpert.com.ua/promo-kod-aliexpress/"],
+["EVA","Акції без коду","","Знижки на косметику для макіяжу. Код працює лише на товари самої EVA, а не сторонніх продавців.","https://badseller.net/discounts/eva"]
+];
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+$('deals').innerHTML=D.map(([n,o,c,t,u])=>`<article class="d"><h3>${esc(n)}</h3><p class="of">${esc(o)}</p><p class="cn">${esc(t)}</p><div class="row">${c?`<code>${esc(c)}</code><button class="cp" data-c="${esc(c)}">Скопіювати код</button>`:''}<a href="${esc(u)}" target="_blank" rel="noopener">Джерело</a></div></article>`).join('');
+$('deals').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Скопійовано'}catch(x){b.textContent='Не вдалося'}setTimeout(()=>b.textContent='Скопіювати код',1500)});
 draw();
 }
 </script>
