@@ -117,6 +117,14 @@ footer{background:var(--deep);color:var(--soft);text-align:center;font-size:14px
     <p class="note">Дані взято з сайтів-агрегаторів промокодів, і я не перевіряла їх на касі. Коди часто діють лише для нових клієнтів або спливають раніше, ніж обіцяно. Перед оплатою перевір знижку в кошику й умови на сторінці-джерелі.</p>
   </div>
 </section>
+<section class="band deals" style="background:var(--deep)">
+  <div class="wrap">
+    <h2>Сертифікати на ШІ-помічників</h2>
+    <p class="hint">Безкоштовні та знижені підписки на ШІ-помічників, які знайшлися 19 грудня 2026.</p>
+    <div class="dl" id="ai"></div>
+    <p class="note">Промокоди на ChatGPT, Claude чи Gemini, які гуляють інтернетом, майже завжди фальшиві. Користуйся лише офіційними сторінками. Після безкоштовного періоду підписка зазвичай стає платною, якщо її не скасувати.</p>
+  </div>
+</section>
 <footer class="band">З Різдвом і Новим роком! Твій Санта на сьогодні.</footer>
 
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="gn">
@@ -276,6 +284,14 @@ const D=[
 const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 $('deals').innerHTML=D.map(([n,o,c,t,u])=>`<article class="d"><h3>${esc(n)}</h3><p class="of">${esc(o)}</p><p class="cn">${esc(t)}</p><div class="row">${c?`<code>${esc(c)}</code><button class="cp" data-c="${esc(c)}">Скопіювати код</button>`:''}<a href="${esc(u)}" target="_blank" rel="noopener">Джерело</a></div></article>`).join('');
 $('deals').addEventListener('click',async e=>{const b=e.target.closest('.cp');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.c);b.textContent='Скопійовано'}catch(x){b.textContent='Не вдалося'}setTimeout(()=>b.textContent='Скопіювати код',1500)});
+const A=[
+["Google AI Plus для студентів","12 місяців безкоштовно","","Для студентів в Україні, від 18 років, статус перевіряють через SheerID. Активувати до 31.12.2026. Потім платно, якщо не скасувати.","https://gemini.google/students/"],
+["Perplexity Education Pro","Близько −50% для студентів","","Приблизно $10 на місяць замість $20. Статус студента перевіряють через SheerID.","https://promoclock.co/en/blog/ai-student-discounts/"],
+["Perplexity Pro через PayPal","12 місяців безкоштовно","","Лише для тих, хто ще не мав платної підписки. Стаття майже рік давня, тож акція може вже не діяти. Перевір у PayPal.","https://io.com.ua/tehnologiyi/perplexity-pro-2026-v-ukrayini-yak-otrymaty-akaunt-bezkoshtovno-20251231.html"],
+["Claude, ChatGPT, Gemini","Безкоштовні тарифи","","Усі три мають безкоштовний план без картки. Порівняння цін в Україні — у джерелі.","https://ai-soft.org.ua/dobirky/ai-chaty/"]
+];
+const card=([n,o,c,t,u])=>`<article class="d"><h3>${esc(n)}</h3><p class="of">${esc(o)}</p><p class="cn">${esc(t)}</p><div class="row">${c?`<code>${esc(c)}</code><button class="cp" data-c="${esc(c)}">Скопіювати код</button>`:''}<a href="${esc(u)}" target="_blank" rel="noopener">Джерело</a></div></article>`;
+$('ai').innerHTML=A.map(card).join('');
 draw();
 }
 </script>
