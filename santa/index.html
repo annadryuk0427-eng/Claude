@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>100 подарунків від Санти</title>
+<meta name="claude:search" content="Святкова сторінка зі ста загорнутими подарунками під ялинкою. Натискаєш на коробку, і вона відкривається з побажанням, купоном, маленьким завданням, фактом чи компліментом. Нічна зимова сцена з ялинкою, снігом і лічильником відкритих подарунків, схоже на адвент-календар.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lobster&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0f3327;--deep:#0a241c;--ink:#f6f3ea;--soft:#b9d3c6;--red:#d7263d;--gold:#f2c14e;--snow:#ffffff}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{position:relative;overflow:hidden;background:linear-gradient(#071a14,#0f3327 80%)}
+header .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:24px;align-items:center;position:relative;z-index:1}
+h1{font:400 clamp(38px,6vw,64px)/1.05 Lobster,Georgia,serif;margin:0 0 14px;color:var(--snow)}
+header p{margin:0 0 20px;max-width:34em;color:var(--soft);font-size:17px}
+.bar{height:14px;border-radius:99px;background:#ffffff1f;overflow:hidden;max-width:420px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .5s}
+.count{margin:10px 0 18px;font-weight:500}
+.count b{color:var(--gold);font-size:22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+button{font:inherit;cursor:pointer}
+.btn{min-height:44px;padding:0 20px;border-radius:99px;border:2px solid var(--gold);background:var(--gold);color:#3a2300;font-weight:700}
+.btn.ghost{background:transparent;color:var(--ink);border-color:#ffffff55}
+.btn:focus-visible,.g:focus-visible,.x:focus-visible{outline:3px solid var(--snow);outline-offset:3px}
+svg.tree{width:100%;max-height:430px;display:block}
+.snow{position:absolute;inset:0;pointer-events:none}
+.snow span{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.8;animation:fall linear infinite}
+@keyframes fall{to{transform:translate3d(30px,520px,0)}}
+@media(prefers-reduced-motion:reduce){.snow span{animation:none;display:none}.bar i,.g{transition:none}}
+main{background:var(--deep)}
+h2{font:400 clamp(28px,4vw,40px)/1.05 Lobster,Georgia,serif;margin:0 0 6px}
+.hint{color:var(--soft);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(68px,1fr));gap:12px}
+.g{position:relative;aspect-ratio:1;border:0;border-radius:10px;padding:0;color:#fff;font-weight:700;font-size:15px;
+ background:linear-gradient(90deg,transparent 42%,var(--rb) 42% 58%,transparent 58%),linear-gradient(transparent 42%,var(--rb) 42% 58%,transparent 58%),linear-gradient(160deg,var(--c1),var(--c2));
+ box-shadow:inset 0 -6px 0 #0003,0 6px 0 #0004;transition:transform .15s}
+.g:hover{transform:translateY(-3px) rotate(-2deg)}
+.g span{position:absolute;right:5px;bottom:3px;font-size:13px;text-shadow:0 1px 2px #0008}
+.g::before{content:"";position:absolute;left:50%;top:-9px;width:26px;height:14px;transform:translateX(-50%);border:4px solid var(--rb);border-radius:50% 50% 0 0/100% 100% 0 0;border-bottom:0}
+.g.o{background:#ffffff12;box-shadow:inset 0 0 0 2px #ffffff26;color:var(--soft)}
+.g.o::before{display:none}
+.g.o span{position:static;font-size:18px;text-shadow:none}
+.ov{position:fixed;inset:0;background:#030d0acc;display:none;place-items:center;padding:16px;z-index:9}
+.ov.on{display:grid}
+.card{position:relative;width:min(520px,100%);background:var(--snow);color:#1d2a24;border-radius:18px;padding:34px 28px 24px;box-shadow:0 20px 60px #000a;text-align:center;border-top:14px solid var(--red)}
+.card .n{font:400 22px/1 Lobster,Georgia,serif;color:var(--red);margin:0 0 4px}
+.card .t{display:inline-block;margin:0 0 14px;padding:3px 12px;border-radius:99px;background:#f2c14e44;color:#6a4a00;font-size:14px;font-weight:500}
+.card .m{font-size:clamp(19px,3vw,23px);line-height:1.4;margin:0 0 22px;font-weight:500}
+.card .btns{justify-content:center}
+.card .btn.ghost{color:#1d2a24;border-color:#1d2a2440}
+.x{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font-size:28px;color:#1d2a24;border-radius:50%}
+footer{background:var(--deep);color:var(--soft);text-align:center;font-size:14px;padding-bottom:32px}
+@media(max-width:720px){header .wrap{grid-template-columns:1fr}svg.tree{max-height:300px}.grid{grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:10px}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="snow" id="snow"></div>
+  <div class="wrap">
+    <div>
+      <h1>100 подарунків від твого Санти</h1>
+      <p>Під ялинкою чекає сотня коробок. У кожній — побажання, купон, маленьке завдання, факт або комплімент. Відкривай по одному на день або всі одразу: Санта не судить.</p>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="count">Відкрито <b id="cnt">0</b> зі 100</div>
+      <div class="btns">
+        <button class="btn" id="rand">Відкрити випадковий</button>
+        <button class="btn ghost" id="reset">Загорнути все знову</button>
+      </div>
+    </div>
+    <svg class="tree" viewBox="0 0 400 420" aria-label="Ялинка з іграшками та подарунками">
+      <ellipse cx="200" cy="395" rx="190" ry="22" fill="#e9f1ee"/>
+      <rect x="185" y="330" width="30" height="50" fill="#5b3a22"/><rect x="185" y="330" width="12" height="50" fill="#7a5032"/>
+      <path d="M200 60 L320 200 L270 196 L350 300 L250 292 L370 360 L30 360 L150 292 L50 300 L130 196 L80 200 Z" fill="#1f7a4d"/>
+      <path d="M200 60 L200 360 L30 360 L150 292 L50 300 L130 196 L80 200 Z" fill="#2a9960"/>
+      <path d="M95 250 Q200 290 300 240 M70 330 Q200 370 330 320" stroke="#f2c14e" stroke-width="4" fill="none" stroke-linecap="round"/>
+      <g fill="#d7263d"><circle cx="150" cy="180" r="9"/><circle cx="250" cy="260" r="10"/><circle cx="120" cy="310" r="10"/><circle cx="290" cy="335" r="9"/></g>
+      <g fill="#f2c14e"><circle cx="230" cy="160" r="8"/><circle cx="170" cy="250" r="9"/><circle cx="215" cy="330" r="10"/><circle cx="90" cy="345" r="8"/></g>
+      <g fill="#8fd3ff"><circle cx="195" cy="210" r="7"/><circle cx="270" cy="300" r="8"/><circle cx="135" cy="275" r="7"/></g>
+      <path d="M200 22 l10 22 24 2 -18 16 6 24 -22 -13 -22 13 6 -24 -18 -16 24 -2 Z" fill="#f2c14e"/>
+      <rect x="40" y="340" width="70" height="52" rx="4" fill="#d7263d"/><rect x="40" y="340" width="70" height="12" fill="#b01c30"/><rect x="69" y="340" width="12" height="52" fill="#f2c14e"/>
+      <rect x="270" y="350" width="60" height="44" rx="4" fill="#f6f3ea"/><rect x="270" y="350" width="60" height="10" fill="#d9d4c6"/><rect x="294" y="350" width="12" height="44" fill="#d7263d"/>
+      <rect x="125" y="362" width="48" height="32" rx="4" fill="#3b82c4"/><rect x="143" y="362" width="10" height="32" fill="#f6f3ea"/>
+      <rect x="225" y="366" width="38" height="28" rx="4" fill="#f2c14e"/><rect x="239" y="366" width="9" height="28" fill="#1f7a4d"/>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <h2>Під ялинкою</h2>
+    <p class="hint">Натисни на коробку, щоб розгорнути. Відкриті подарунки можна перечитати будь-коли.</p>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<footer class="band">З Різдвом і Новим роком! Твій Санта на сьогодні.</footer>
+
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="gn">
+  <div class="card">
+    <button class="x" id="x" aria-label="Закрити">×</button>
+    <p class="n" id="gn"></p>
+    <span class="t" id="gt"></span>
+    <p class="m" id="gm"></p>
+    <div class="btns">
+      <button class="btn" id="next">Наступний</button>
+      <button class="btn ghost" id="copy">Скопіювати</button>
+    </div>
+  </div>
+</div>
+
+<script>
+{
+const G=[
+["Побажання","Нехай усе, що ти задумаєш цієї зими, складається легше, ніж здається на початку."],
+["Купон","На одну чашку какао з маршмелоу. Без жодних докорів сумління."],
+["Комплімент","Ти вмієш робити звичайні дні теплішими. Це рідкісний талант."],
+["Завдання","Увімкни улюблену пісню й потанцюй хоча б одну хвилину. Можна в шкарпетках."],
+["Факт","Сніжинка майже завжди має шість променів, і двох однакових практично не буває. Як і людей."],
+["Купон","На один вечір, коли можна нічого не встигати і не відчувати за це провини."],
+["Побажання","Хай наступний рік принесе тобі людей, поруч з якими легко мовчати й весело говорити."],
+["Ідея","Напиши список із десяти речей, які порадували тебе цього року. Перечитай у січні."],
+["Комплімент","Твоя усмішка помітна навіть у голосі. Перевірено."],
+["Завдання","Вийди на п'ять хвилин надвір і просто подихай морозним повітрям."],
+["Факт","Ялинку прикрашають уже кількасот років, а перші іграшки були їстівними: яблука, горіхи, пряники."],
+["Купон","На повне право з'їсти мандаринку прямо зараз."],
+["Побажання","Нехай гроші приходять легко, а витрачаються на те, що справді радує."],
+["Ідея","Подзвони людині, з якою давно не говорила душевно. Вона, швидше за все, теж за тобою скучила."],
+["Комплімент","У тебе чудове відчуття того, що важливо. Довіряй йому частіше."],
+["Завдання","Зроби собі найсмачніший бутерброд у житті. Сфотографуй його як шедевр."],
+["Факт","Дід Мороз, Санта і святий Миколай — різні персонажі, але всі троє дуже люблять дарувати."],
+["Купон","На довгий-довгий сон у вихідний. Будильник офіційно звільнено."],
+["Побажання","Хай кожен твій ранок починається з чогось смачного і хорошої новини."],
+["Ідея","Купи собі одну маленьку дурничку, яка просто подобається. Без причини."],
+["Комплімент","Ти сильніша, ніж думаєш у найважчі дні. І добріша, ніж думаєш у найкращі."],
+["Завдання","Напиши комусь коротке «дякую» за дрібницю, яку він для тебе зробив."],
+["Факт","Найдовша ніч року припадає на кінець грудня. Після неї день щодня трохи довшає. Світло вже в дорозі."],
+["Купон","На один фільм, який ти дивилася вже десять разів і хочеш учинадцяте."],
+["Побажання","Нехай здоров'я буде таким міцним, щоб про нього взагалі не доводилося думати."],
+["Ідея","Запали свічку ввечері, вимкни верхнє світло і просто посидь у тиші пару хвилин."],
+["Комплімент","З тобою цікаво. Це не всім дано."],
+["Завдання","Склади плейлист «Моя зима» з десяти пісень."],
+["Факт","Сміх справді знижує рівень гормону стресу. Тож наступний подарунок — офіційна медицина."],
+["Купон","На один день без новин і без соцмереж. Тільки ти, чай і щось хороше."],
+["Побажання","Хай мрії, які ти відкладала «на потім», нарешті отримають свою чергу."],
+["Ідея","Загадай бажання на Новий рік і запиши його на папірці. Сховай до наступного грудня."],
+["Комплімент","Те, як ти дбаєш про інших, помічають. Навіть якщо не кажуть."],
+["Завдання","Посміхнися незнайомцеві сьогодні. Подивись, що буде."],
+["Факт","Мандарини стали новорічним символом багато де, бо колись взимку це був чи не єдиний свіжий фрукт."],
+["Купон","На гарячу ванну або довгий душ із найприємнішим ароматом, який знайдеш."],
+["Побажання","Нехай удома завжди буде тепло, світло і пахне чимось смачним."],
+["Ідея","Спечи або купи імбирне печиво і пригости когось несподівано."],
+["Комплімент","Ти маєш смак. У речах, у словах, у людях."],
+["Завдання","Розбери одну шухляду, яку давно хотіла розібрати. Відчуй магію порядку."],
+["Факт","Щедрик Миколи Леонтовича світ знає як Carol of the Bells. Українська мелодія, яку співає вся планета."],
+["Купон","На один «ні» без пояснень. Використати, коли знадобиться."],
+["Побажання","Хай у новому році буде більше подорожей, навіть якщо маленьких."],
+["Ідея","Влаштуй собі побачення: улюблене місто, кава, книжка і жодного поспіху."],
+["Комплімент","Твоя наполегливість — справжня суперсила."],
+["Завдання","Випий склянку води просто зараз. Санта стежить за твоїм здоров'ям."],
+["Факт","Пінгвіни дарують коханим камінчики. Цей подарунок, на щастя, не камінчик."],
+["Купон","На одну обіймашку від людини, яку ти обереш."],
+["Побажання","Нехай у роботі буде менше хаосу і більше тих моментів, коли все виходить."],
+["Ідея","Подаруй собі новий блокнот і запиши в нього план на перший тиждень року."],
+["Комплімент","Ти вже на півдорозі. Сотня — це не так багато, як здавалося."],
+["Завдання","Згадай найсмішніший момент цього року й розкажи його комусь."],
+["Факт","На Святвечір традиційно готують дванадцять страв — по одній на кожен місяць року."],
+["Купон","На шматок торта. Будь-якого. Будь-коли."],
+["Побажання","Хай усі тривоги цього року залишаться в ньому, а в новий ти увійдеш легко."],
+["Ідея","Подивись на зоряне небо в ясну ніч. Пошукай Оріон — він найкраще видно саме взимку."],
+["Комплімент","Ти вмієш слухати. Це подарунок для всіх, хто поруч."],
+["Завдання","Зроби три глибокі вдихи і на видиху відпусти одну думку, яка муляє."],
+["Факт","Кожна сніжинка падає зі швидкістю приблизно один-півтора кілометри на годину. Повільніше за пішохода."],
+["Купон","На одну пробачену собі помилку. Ти людина, а не робот."],
+["Побажання","Нехай поруч завжди буде хтось, хто скаже: «Я в тебе вірю»."],
+["Ідея","Запиши голосове повідомлення собі в майбутнє. Послухай через рік."],
+["Комплімент","Ти гарна. Не тільки зовні, хоча й зовні теж."],
+["Завдання","Прибери телефон на годину і займися тим, що руками: малюванням, готуванням, будь-чим."],
+["Факт","Ялинкові гірлянди з'явилися, бо свічки на деревах були надто небезпечні. Прогрес на службі затишку."],
+["Купон","На піцу. Санта платити не буде, але дозвіл виданий."],
+["Побажання","Хай кожна справа, яку ти почнеш у новому році, має щасливий кінець."],
+["Ідея","Зроби фото свого улюбленого куточка вдома. Цей кадр через роки буде безцінним."],
+["Комплімент","Твоє почуття гумору рятує ситуації. Не здавайся йому."],
+["Завдання","Напиши три речі, за які вдячна сьогодні. Навіть маленькі рахуються."],
+["Факт","Північні олені бачать ультрафіолет. Це допомагає їм помічати їжу й хижаків серед білого снігу."],
+["Купон","На одну пісню в караоке на повну гучність. Сусіди потерплять."],
+["Побажання","Нехай кожен твій день має хоч одну причину посміхнутися."],
+["Ідея","Склади список книжок на рік і почни першу ще до свят."],
+["Комплімент","Ти надихаєш людей, навіть не підозрюючи про це."],
+["Завдання","Відкрий вікно на хвилину, впусти свіже повітря і нову енергію."],
+["Факт","Гаряче какао придумали задовго до маршмелоу. Але разом вони — ідеальна пара."],
+["Купон","На прогулянку без маршруту. Куди очі дивляться."],
+["Побажання","Хай рідні будуть здорові, а друзі — завжди на зв'язку."],
+["Ідея","Склей колаж мрій на новий рік — з журналів або в телефоні."],
+["Комплімент","Ти вмієш перетворювати проблеми на завдання. Це рівень майстра."],
+["Завдання","Зроби собі масаж рук із кремом. Руки цього року багато попрацювали."],
+["Факт","Залишилось менше двадцяти подарунків. Санта трохи хвилюється, але тримається."],
+["Купон","На одне бажання, яке хтось із близьких виконає без зайвих питань."],
+["Побажання","Нехай удача сама знаходить тебе, навіть коли ти не шукаєш."],
+["Ідея","Влаштуй вечір настільних ігор або пазлів. Можна з какао з купона №2."],
+["Комплімент","Ти — причина, чому чийсь день сьогодні став кращим."],
+["Завдання","Подивись у дзеркало і скажи собі щось приємне. Вголос. Так, це працює."],
+["Факт","Перша новорічна листівка з'явилася в XIX столітті. Цей подарунок — її цифрова праправнучка."],
+["Купон","На повну свободу від прибирання на один день."],
+["Побажання","Хай твої плани збуваються, а несподіванки будуть тільки приємними."],
+["Ідея","Обери слово, яке буде девізом твого нового року. Наприклад: «легкість»."],
+["Комплімент","Ти маєш право пишатися собою. Справді. Ось зараз."],
+["Завдання","Обійми когось сьогодні. Або котика. Котики теж рахуються."],
+["Факт","Ти відкрила майже сотню подарунків. Це рекорд терпіння і цікавості."],
+["Купон","На найсмачніший сніданок у ліжко. Пред'явити тому, хто вміє готувати."],
+["Побажання","Нехай тебе люблять так, як ти на це заслуговуєш: дуже."],
+["Ідея","Збережи цю сторінку. Коли буде сумно, відкрий будь-який подарунок ще раз."],
+["Комплімент","Ти дочитала до 99-го. Отже, ти вмієш доводити справи до кінця."],
+["Головний подарунок","Ти. Сама по собі ти — найкращий подарунок для людей, які тебе знають. З Різдвом і Новим роком! Твій Санта."]
+];
+const C=[["#e03247","#a8172b","#f2c14e"],["#2a9960","#17633d","#f6f3ea"],["#3b82c4","#1f4f86","#f2c14e"],["#f2c14e","#c8901c","#d7263d"],["#f6f3ea","#cfc8b6","#d7263d"],["#8e44ad","#5e2a77","#f2c14e"],["#e8743b","#b04d1c","#f6f3ea"]];
+const K='santa100',$=i=>document.getElementById(i);
+let open=new Set(),cur=-1;
+try{open=new Set(JSON.parse(localStorage.getItem(K)||'[]'))}catch(e){}
+const grid=$('grid'),ov=$('ov');
+const save=()=>{try{localStorage.setItem(K,JSON.stringify([...open]))}catch(e){}};
+const draw=()=>{
+  grid.innerHTML=G.map((g,i)=>{const c=C[(i*3+Math.floor(i/7))%C.length],o=open.has(i);
+    return `<button class="g${o?' o':''}" data-i="${i}" style="--c1:${c[0]};--c2:${c[1]};--rb:${c[2]}" aria-label="Подарунок ${i+1}${o?', відкритий':''}"><span>${i+1}</span></button>`}).join('');
+  $('cnt').textContent=open.size;$('bar').style.width=open.size+'%';
+};
+const show=i=>{cur=i;open.add(i);save();draw();
+  $('gn').textContent='Подарунок №'+(i+1);$('gt').textContent=G[i][0];$('gm').textContent=G[i][1];
+  $('next').textContent=open.size>=100?'Усі відкрито!':'Наступний';
+  ov.classList.add('on');$('x').focus();};
+const hide=()=>{ov.classList.remove('on');const b=grid.querySelector(`[data-i="${cur}"]`);b&&b.focus()};
+const nextClosed=()=>{for(let k=1;k<=100;k++){const j=(cur+k)%100;if(!open.has(j))return j}return -1};
+grid.addEventListener('click',e=>{const b=e.target.closest('.g');if(b)show(+b.dataset.i)});
+$('x').onclick=hide;
+ov.addEventListener('click',e=>{if(e.target===ov)hide()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&ov.classList.contains('on'))hide()});
+$('next').onclick=()=>{const j=nextClosed();j<0?hide():show(j)};
+$('rand').onclick=()=>{const c=G.map((_,i)=>i).filter(i=>!open.has(i));show(c.length?c[Math.floor(Math.random()*c.length)]:Math.floor(Math.random()*100))};
+$('reset').onclick=()=>{open.clear();save();draw()};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(`Подарунок №${cur+1}: ${G[cur][1]}`);$('copy').textContent='Скопійовано'}catch(e){$('copy').textContent='Не вдалося'}setTimeout(()=>$('copy').textContent='Скопіювати',1500)};
+addEventListener('claude:export',e=>e.detail.setRows('#grid',G.map((g,i)=>({'№':String(i+1),'Тип':g[0],'Подарунок':g[1],'Відкрито':open.has(i)?'так':'ні'}))));
+$('snow').innerHTML=Array.from({length:40},()=>`<span style="left:${Math.random()*100}%;animation-duration:${6+Math.random()*8}s;animation-delay:-${Math.random()*14}s;width:${3+Math.random()*5|0}px;height:${3+Math.random()*5|0}px"></span>`).join('');
+draw();
+}
+</script>
+</body>
+</html>
