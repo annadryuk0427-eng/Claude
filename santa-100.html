@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Операція «Санта»</title>
+<meta name="claude:search" content="Святковий каталог із 100 безкоштовних і вигідних пропозицій грудня 2026 року для України: ігри, підписки, курси, розіграші, пробники косметики, бонуси банків і програми лояльності. У каталозі можна фільтрувати за категорією, умовою (безкоштовно, покупка, реєстрація, розіграш) і надійністю, шукати та відмічати вже отримане. Сторінка в червоно-зелених новорічних кольорах, з ілюстрацією мішка з подарунками. Схоже на адвент-список халяви або трекер промоакцій.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf3,#140b0d);--card:light-dark(#ffffff,#22151a);--ink:light-dark(#22161a,#f6ece6);--mute:light-dark(#6c5a5e,#bba7a9);--red:#b3122e;--red2:light-dark(#8f0c24,#5c0a18);--fir:light-dark(#0f5b3a,#3fae7c);--gold:#ffcc4d;--line:light-dark(#eadbd2,#3a272d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:radial-gradient(120% 90% at 80% 10%,#d4203f,var(--red) 45%,var(--red2));color:#fff7ef;position:relative;overflow:hidden}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,4vw,48px);align-items:center}
+h1{font-weight:800;font-size:clamp(34px,5.4vw,56px);line-height:1.05;margin:0 0 14px}
+.lede{font-size:17px;max-width:34em;margin:0 0 22px;color:#ffe9df}
+.stats{display:flex;flex-wrap:wrap;gap:10px 28px}
+.stats div{display:flex;flex-direction:column}
+.stats b{font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1;color:var(--gold)}
+.stats span{font-size:14px;color:#ffe0d6}
+.hero svg{width:100%;height:auto;max-height:420px}
+.snow{position:absolute;inset:0;pointer-events:none;opacity:.5}
+.hot{background:var(--fir);color:#fff}
+:root:not([data-theme=light]) .hot{background:light-dark(var(--fir),#0c3b27)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .hot{background:#0c3b27}}
+:root[data-theme=dark] .hot{background:#0c3b27}
+.hot h2{margin:0 0 14px;font-size:clamp(24px,3vw,32px);line-height:1.1}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+.step{background:rgba(255,255,255,.1);border-radius:14px;padding:12px 14px}
+.step b{display:block;color:var(--gold);font-size:22px;font-weight:800}
+.step span{font-size:15px}
+.tools{position:static;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);padding-block:12px}
+.trow{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.trow+.trow{margin-top:8px}
+input[type=search]{flex:1 1 220px;font:inherit;font-size:16px;padding:10px 14px;min-height:44px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+button.chip,select{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+button.chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.count{color:var(--mute);font-size:14px;margin-left:auto}
+.scroll{overflow-x:auto;display:flex;flex-wrap:nowrap;gap:8px;padding-bottom:2px;scrollbar-width:thin}
+.scroll button{flex:none}
+main h2{font-size:clamp(22px,2.6vw,30px);margin:28px 0 12px;line-height:1.1;display:flex;gap:10px;align-items:baseline}
+main h2 small{font-size:15px;color:var(--mute);font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:8px;position:relative}
+.card.done{opacity:.55}
+.card.done .g{text-decoration:line-through}
+.top{display:flex;gap:10px;align-items:flex-start}
+.num{flex:none;width:36px;height:36px;border-radius:50%;background:var(--red);color:#fff;font-weight:700;display:grid;place-items:center;font-size:14px}
+.g{font-weight:700;font-size:17px;line-height:1.3;margin:0}
+.b{color:var(--mute);font-size:14px}
+.d{margin:0;font-size:15px}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;font-size:14px;border-top:1px dashed var(--line);padding-top:8px}
+.meta dt{color:var(--mute);font-size:13px}
+.meta dd{margin:0;font-weight:500}
+.meta .free{color:var(--fir);font-weight:700}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{font-size:13px;padding:2px 10px;border-radius:999px;background:light-dark(#f6ece6,#33232a)}
+.tag.free{background:light-dark(#dff2e7,#173a2a);color:light-dark(#0f5b3a,#8fe0b5)}
+.tag.buy{background:light-dark(#fff1c9,#3d3115);color:light-dark(#7a5600,#ffd97a)}
+.tag.reg{background:light-dark(#e1e9ff,#1d2747);color:light-dark(#2340a8,#a9bcff)}
+.tag.draw{background:light-dark(#ffe0e5,#4a1620);color:light-dark(#a3102b,#ffb3c0)}
+.tag.ok{border:1.5px solid var(--fir)}
+.tag.warn{border:1.5px dashed #c98a00}
+.tag.perm{border:1.5px solid var(--line)}
+.urgent{color:var(--red);font-weight:700}
+:root[data-theme=dark] .urgent{color:#ff6b81}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .urgent{color:#ff6b81}}
+.foot{display:flex;gap:10px;align-items:center;justify-content:space-between;margin-top:auto;padding-top:6px}
+.foot a{color:var(--red);font-weight:600;font-size:15px;overflow-wrap:anywhere}
+:root[data-theme=dark] .foot a{color:#ff8b9c}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .foot a{color:#ff8b9c}}
+label.got{display:flex;align-items:center;gap:6px;font-size:14px;cursor:pointer;min-height:44px;flex:none}
+label.got input{width:20px;height:20px;accent-color:var(--fir)}
+.empty{padding:40px 0;text-align:center;color:var(--mute)}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;color:var(--mute);margin-top:10px}
+.cut{background:light-dark(#f3e7df,#1d1216)}
+.cut h2{margin:0 0 12px;font-size:clamp(22px,2.6vw,30px);line-height:1.1}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px}
+.cut ul{margin:0;padding-left:20px}
+.cut li{margin-bottom:8px}
+.note{font-size:14px;color:var(--mute);max-width:70ch}
+@media(min-width:900px){.tools{position:sticky;top:0}}@media(max-width:760px){.hero{grid-template-columns:1fr}.hero svg{max-height:260px;order:-1}}
+@media(prefers-reduced-motion:no-preference){.flake{animation:fall 9s linear infinite}@keyframes fall{from{transform:translateY(-20px)}to{transform:translateY(520px)}}}
+</style>
+</head>
+<body>
+<header class="band">
+<svg class="snow" viewBox="0 0 1200 500" preserveAspectRatio="none" aria-hidden="true"><g fill="#fff" id="flakes"></g></svg>
+<div class="wrap hero">
+<div>
+<h1>Операція «Санта»: 100 подарунків, які можна забрати</h1>
+<p class="lede">Безкоштовні ігри, підписки, курси, розіграші з авто й iPhone, пробники косметики та бонуси за лояльність в Україні. Усе знайдено й перевірено 19 грудня 2026 року.</p>
+<div class="stats" id="stats"></div>
+</div>
+<svg viewBox="0 0 420 360" role="img" aria-label="Мішок Санти з подарунками">
+<ellipse cx="210" cy="338" rx="170" ry="16" fill="#000" opacity=".22"/>
+<path d="M95 150 C70 220 72 300 120 330 C170 352 260 352 305 330 C350 300 350 220 325 150 Z" fill="#7a0a1d"/>
+<path d="M95 150 C70 220 72 300 120 330 C150 343 190 349 225 348 C175 320 150 240 165 150 Z" fill="#5c0716"/>
+<path d="M290 160 C312 220 318 280 300 318" stroke="#a8243b" stroke-width="10" fill="none" stroke-linecap="round"/>
+<rect x="120" y="70" width="88" height="88" rx="8" fill="#0f5b3a"/><rect x="120" y="70" width="30" height="88" rx="6" fill="#0b4529"/>
+<rect x="156" y="70" width="16" height="88" fill="#ffcc4d"/><rect x="120" y="106" width="88" height="16" fill="#ffcc4d"/>
+<path d="M164 70 C150 46 128 50 136 64 C142 72 158 72 164 70 C170 46 194 48 188 62 C182 72 168 72 164 70Z" fill="#ffcc4d"/>
+<rect x="200" y="40" width="110" height="118" rx="8" fill="#fff4e8"/><rect x="200" y="40" width="34" height="118" rx="6" fill="#ecdccb"/>
+<rect x="246" y="40" width="18" height="118" fill="#b3122e"/><rect x="200" y="90" width="110" height="18" fill="#b3122e"/>
+<path d="M255 40 C238 12 210 18 220 34 C228 44 248 42 255 40 C262 12 292 16 284 32 C276 44 262 42 255 40Z" fill="#b3122e"/>
+<rect x="268" y="104" width="70" height="56" rx="6" fill="#ffcc4d"/><rect x="268" y="104" width="22" height="56" rx="5" fill="#e6ad1f"/><rect x="298" y="104" width="12" height="56" fill="#0f5b3a"/>
+<rect x="86" y="136" width="248" height="30" rx="15" fill="#fff4e8"/><rect x="86" y="150" width="248" height="16" rx="8" fill="#e8d6c3"/>
+<path d="M200 166 C196 186 214 188 210 206" stroke="#ffcc4d" stroke-width="7" fill="none" stroke-linecap="round"/>
+<circle cx="210" cy="212" r="10" fill="#ffcc4d"/>
+<text x="210" y="290" text-anchor="middle" font-family="Rubik,sans-serif" font-weight="800" font-size="56" fill="#ffcc4d">100</text>
+</svg>
+</div>
+</header>
+
+<section class="band hot">
+<div class="wrap">
+<h2>Горить: встигни до дедлайну</h2>
+<div class="steps">
+<div class="step"><b>20.12</b><span>Pringles (№42), розпродаж ROZETKA (№84), пакування в Сільпо (№69)</span></div>
+<div class="step"><b>22.12</b><span>Безкоштовна гра в GOG (№3)</span></div>
+<div class="step"><b>23.12</b><span>Квиток «Супершансу» Аврори (№38)</span></div>
+<div class="step"><b>24.12</b><span>Адвент у застосунку Notino (№50)</span></div>
+<div class="step"><b>25.12</b><span>ПриватБанк (№45), Brocard (№57)</span></div>
+<div class="step"><b>31.12</b><span>Spotify (№7), Нова пошта (№41), АТБ (№39), monobank (№81)</span></div>
+<div class="step"><b>до 07.01</b><span>Щоденна гра в Epic (№1)</span></div>
+</div>
+</div>
+</section>
+
+<div class="tools band" style="padding-block:12px">
+<div class="wrap">
+<div class="trow">
+<input type="search" id="q" placeholder="Пошук: Spotify, iPhone, пробник…" aria-label="Пошук">
+<select id="rel" aria-label="Надійність">
+<option value="">Будь-яка надійність</option>
+<option value="ok">Підтверджено</option>
+<option value="warn">Треба перевірити</option>
+<option value="perm">Постійна програма</option>
+</select>
+<label class="got"><input type="checkbox" id="hide"> Сховати отримане</label>
+</div>
+<div class="trow scroll" id="tagbar" role="group" aria-label="Умова"></div>
+<div class="trow scroll" id="catbar" role="group" aria-label="Категорія"></div>
+<div class="legend">
+<span><span class="tag ok">підтверджено</span> офіційна сторінка або свіжа новина</span>
+<span><span class="tag warn">перевір</span> лише агрегатор або старе джерело</span>
+<span><span class="tag perm">постійно</span> діє цілий рік</span>
+<span class="count" id="count"></span>
+</div>
+</div>
+</div>
+
+<main class="band" style="padding-top:8px">
+<div class="wrap" id="list"></div>
+</main>
+
+<section class="band cut">
+<div class="wrap cols">
+<div>
+<h2>Що я відсіяв і чому</h2>
+<ul>
+<li><b>«Зимова єПідтримка 1000 грн»</b> цього сезону не діє, програму не продовжили (<a href="https://fakty.com.ua/ua/ukraine/ekonomika/20261210-chy-bude-1000-vid-zelenskogo-vzymku-2026-2027-roku-shho-vidomo-pro-vyplaty/">fakty.com.ua</a>). SMS про «виплату 1000 грн» надсилають шахраї.</li>
+<li><b>Amazon Prime / Luna (Prime Gaming)</b>: Amazon Prime недоступний для акаунтів в Україні.</li>
+<li><b>Бонуси казино «за реєстрацію»</b>: це не подарунок, а гачок із вимогами відіграшу.</li>
+<li><b>Вже завершились</b>: GEPUR «Таємний Санта» (до 13.12), Yummi Gummi (до 06.12), Skull and Bones в Epic (до 17.12), Call of Juarez у Steam (до 11.12), EVA «2=4» до Миколая, набір на Google AI на Coursera (до 10.12).</li>
+<li><b>Знижки 5–10%</b> (Reserved, Domino's на самовивіз) я не рахував як подарунки.</li>
+</ul>
+</div>
+<div>
+<h2>Як я перевіряв</h2>
+<p class="note">Я шукав через веб-пошук і читав сторінки акцій, але не заходив в особисті кабінети й не пробував коди в кошику. Промокоди в списку лише ті, що трапились у джерелах. Вартість указано приблизно. Перед оплатою або введенням даних перевір умови на офіційному сайті чи в застосунку. Позначки «отримано» зберігаються лише в цьому браузері.</p>
+</div>
+</div>
+</section>
+
+<script>
+{
+const DATA = {"cats": ["Ігри та цифрові подарунки", "Підписки та сервіси", "Навчання та знання", "Розіграші з реальними призами", "Б'юті: пробники, подарунки, тестування", "Їжа, кава, кіно, дозвілля", "Банки, кешбек, гроші", "Одяг, техніка, подорожі, аптеки", "Неочевидні способи отримати щось безкоштовно"], "items": [{"n": 1, "c": 0, "g": "Щоденна «Mystery Game» у святковому роздаванні", "b": "Epic Games Store", "d": "Акаунт Epic, щодня тиснути «Отримати». Гра лишається назавжди", "v": "≈ $20–60 за гру", "p": "0", "u": "https://store.epicgames.com/free-games", "ul": "store.epicgames.com/free-games", "dl": "розпродаж до 07.01.2027", "s": "ok", "t": ["reg"]}, {"n": 2, "c": 0, "g": "Безкоштовні мобільні ігри (Android/iOS)", "b": "Epic Games Store Mobile", "d": "Застосунок Epic на телефоні, забрати гру тижня", "v": "≈ $5–20", "p": "0", "u": "https://store.epicgames.com/free-games", "ul": "store.epicgames.com/free-games", "dl": "щотижня", "s": "ok", "t": ["reg"]}, {"n": 3, "c": 0, "g": "Chicken Assassin: Reloaded", "b": "GOG", "d": "Акаунт GOG, банер на головній", "v": "≈ $5", "p": "0", "u": "https://www.gog.com/", "ul": "gog.com", "dl": "19–22.12.2026", "s": "ok", "t": ["reg"]}, {"n": 4, "c": 0, "g": "Постійний розділ безкоштовних ігор (десятки ігор, без DRM)", "b": "GOG", "d": "Додати в бібліотеку", "v": "≈ $50+ сумарно", "p": "0", "u": "https://www.gog.com/partner/free_games", "ul": "gog.com/partner/free_games", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 5, "c": 0, "g": "Безкоштовні інді-ігри та роздавання", "b": "itch.io", "d": "Фільтр «Free»", "v": "залежить від гри", "p": "0", "u": "https://itch.io/games/free", "ul": "itch.io/games/free", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 6, "c": 0, "g": "Трекер роздавань Steam/Epic/GOG (щоб не проґавити)", "b": "SteamDB", "d": "Додати в закладки", "v": "— (інструмент)", "p": "0", "u": "https://steamdb.info/upcoming/free/", "ul": "steamdb.info/upcoming/free", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 7, "c": 1, "g": "Spotify Premium Individual на 3 місяці", "b": "Spotify (Україна)", "d": "Тільки якщо ще не мала Premium. Треба прив'язати картку, скасувати до кінця пробного періоду", "v": "≈ $15", "p": "$0", "u": "https://support.spotify.com/ua/article/premium-plans/", "ul": "support.spotify.com/ua", "dl": "31.12.2026", "s": "ok", "t": ["reg"]}, {"n": 8, "c": 1, "g": "Apple Music, 3 міс для нових (з пристроєм Apple)", "b": "Apple", "d": "Активувати на iPhone/Mac", "v": "≈ $33", "p": "0  (умови для UA не підтверджені)", "u": "https://www.apple.com/apple-music/", "ul": "apple.com/apple-music", "dl": "до 06.01.2027", "s": "warn", "t": ["reg"]}, {"n": 9, "c": 1, "g": "YouTube Premium, пробний місяць", "b": "YouTube", "d": "Для нових користувачів", "v": "≈ 150–200 грн", "p": "0", "u": "https://www.youtube.com/premium", "ul": "youtube.com/premium", "dl": "постійно для нових", "s": "warn", "t": ["reg"]}, {"n": 10, "c": 1, "g": "MEGOGO «ТБ+Кіно», 14 днів за промокодом (без футболу)", "b": "MEGOGO", "d": "Для нових або без підписки 180 днів", "v": "≈ 200 грн", "p": "0", "u": "https://www.promokod.com.ua/shop/megogo.net", "ul": "promokod.com.ua/shop/megogo.net", "dl": "до 03.03.2027 (за агрегатором)", "s": "warn", "t": ["reg"]}, {"n": 11, "c": 1, "g": "MEGOGO «Національне ТБ», 3 міс для нових", "b": "MEGOGO", "d": "Промокод з агрегатора", "v": "≈ 300 грн", "p": "0", "u": "https://www.liga.net/promocode/ua/shops/megogo-net", "ul": "liga.net/promocode/ua/shops/megogo-net", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 12, "c": 1, "g": "SWEET.TV, перший місяць за 1 грн (або 7 днів безкоштовно)", "b": "SWEET.TV", "d": "Новий акаунт", "v": "≈ 150–250 грн", "p": "1 грн", "u": "https://www.promokod.com.ua/shop/sweet.tv", "ul": "promokod.com.ua/shop/sweet.tv", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 13, "c": 1, "g": "«Щасливий день»: 40 ГБ інтернету за 1 грн", "b": "Київстар", "d": "В застосунку «Мій Київстар»", "v": "≈ 100 грн", "p": "1 грн  (умови змінювались у листопаді)", "u": "https://tehnofan.com.ua/2026/11/01/yaki-byudzhetni-taryfy-kyyivstar-vodproponuyut%CA%B9-afone-i-lifecell-tsina-chashky-kavy/", "ul": "tehnofan.com.ua", "dl": "уточнити", "s": "warn", "t": []}, {"n": 14, "c": 1, "g": "Безкоштовні е-книги й аудіокниги в застосунку", "b": "Yakaboo", "d": "Застосунок, розділ безкоштовних книжок", "v": "≈ 100–300 грн/книга", "p": "0", "u": "https://play.google.com/store/apps/details?id=ua.yakaboo", "ul": "Google Play", "dl": "постійно", "s": "warn", "t": ["reg"]}, {"n": 15, "c": 1, "g": "Безкоштовні українські е-/аудіокниги", "b": "Абук", "d": "Застосунок, без підписки", "v": "≈ 100–250 грн/книга", "p": "0", "u": "https://play.google.com/store/apps/details?id=com.abuk", "ul": "Google Play", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 16, "c": 1, "g": "Notion Plus/Education безкоштовно", "b": "Notion", "d": "Студентська або вчительська пошта", "v": "≈ $10/міс", "p": "0", "u": "https://www.notion.so/product/notion-for-education", "ul": "notion.so/product/notion-for-education", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 17, "c": 1, "g": "GitHub Student Developer Pack (десятки сервісів)", "b": "GitHub", "d": "Студентський статус (пошта або студентський квиток)", "v": "сотні $", "p": "0  (Canva Pro звідти вже прибрали)", "u": "https://education.github.com/pack", "ul": "education.github.com/pack", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 18, "c": 1, "g": "Canva Pro для шкіл і вчителів", "b": "Canva for Education", "d": "Верифікація вчителя чи школи", "v": "≈ $120/рік", "p": "0", "u": "https://www.canva.com/education/", "ul": "canva.com/education", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 19, "c": 1, "g": "Microsoft 365 (Word, Excel, OneDrive) для студентів", "b": "Microsoft", "d": "Пошта навчального закладу", "v": "≈ $70–100/рік", "p": "0", "u": "https://www.microsoft.com/uk-ua/education/products/office", "ul": "microsoft.com/education", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 20, "c": 1, "g": "Ліцензії IDE для студентів", "b": "JetBrains", "d": "Студентська пошта", "v": "≈ $250/рік", "p": "0", "u": "https://www.jetbrains.com/community/education/", "ul": "jetbrains.com/community/education", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 21, "c": 1, "g": "Figma Professional для освіти", "b": "Figma", "d": "Верифікація студента чи викладача", "v": "≈ $180/рік", "p": "0", "u": "https://www.figma.com/education/", "ul": "figma.com/education", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 22, "c": 1, "g": "Захищена пошта та VPN, безкоштовний тариф", "b": "Proton", "d": "Реєстрація", "v": "—", "p": "0", "u": "https://proton.me/", "ul": "proton.me", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 23, "c": 2, "g": "Сотні курсів із сертифікатом (IT, бізнес, мови)", "b": "Prometheus", "d": "Реєстрація", "v": "≈ 1000–5000 грн/курс", "p": "0", "u": "https://prometheus.org.ua/", "ul": "prometheus.org.ua", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 24, "c": 2, "g": "Державні онлайн-курси із сертифікатом", "b": "Дія.Освіта", "d": "Вхід через Дію", "v": "≈ 1000+ грн", "p": "0", "u": "https://osvita.diia.gov.ua/", "ul": "osvita.diia.gov.ua", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 25, "c": 2, "g": "Курси Google українською (маркетинг, ШІ, кар'єра)", "b": "Grow with Google", "d": "Реєстрація", "v": "≈ $50+", "p": "0", "u": "https://grow.google/intl/ua", "ul": "grow.google/intl/ua", "dl": "постійно", "s": "ok", "t": ["reg"]}, {"n": 26, "c": 2, "g": "Безкоштовна програма Google з ШІ на Coursera для українців", "b": "Мінекономіки + Google", "d": "Подача заявки. Набір закрився 10.12, стеж за наступним", "v": "≈ $49/міс", "p": "0", "u": "https://www.kmu.gov.ua/news/minekonomiky-google-vidkryv-reiestratsiiu-na-sertyfikatsiiu-z-profesiinoho-vykorystannia-shi", "ul": "kmu.gov.ua", "dl": "наступний набір", "s": "ok", "t": ["reg"]}, {"n": 27, "c": 2, "g": "Стипендії на професійні сертифікати Google (5000 місць)", "b": "Prometheus / INCO / Coursera", "d": "Заявка, для тих, хто втратив роботу", "v": "≈ $300", "p": "0  (актуальність не підтверджена)", "u": "https://dou.ua/lenta/news/it-courses-for-ukrainians/", "ul": "dou.ua", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 28, "c": 2, "g": "Курси провідних університетів у режимі вільного прослуховування (audit)", "b": "Coursera / edX", "d": "Обрати «Audit»", "v": "≈ $50–100", "p": "0", "u": "https://www.coursera.org/", "ul": "coursera.org", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 29, "c": 2, "g": "Гарвардський CS50 (програмування)", "b": "Harvard / edX", "d": "Реєстрація", "v": "≈ $200+", "p": "0", "u": "https://cs50.harvard.edu/", "ul": "cs50.harvard.edu", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 30, "c": 2, "g": "Програмування з сертифікатами", "b": "freeCodeCamp", "d": "Реєстрація", "v": "≈ $300+", "p": "0", "u": "https://www.freecodecamp.org/", "ul": "freecodecamp.org", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 31, "c": 2, "g": "Мови", "b": "Duolingo", "d": "Безкоштовний тариф", "v": "—", "p": "0", "u": "https://www.duolingo.com/", "ul": "duolingo.com", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 32, "c": 2, "g": "Математика, науки, SAT", "b": "Khan Academy", "d": "", "v": "—", "p": "0", "u": "https://www.khanacademy.org/", "ul": "khanacademy.org", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 33, "c": 2, "g": "70 000+ класичних е-книжок", "b": "Project Gutenberg", "d": "", "v": "—", "p": "0", "u": "https://www.gutenberg.org/", "ul": "gutenberg.org", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 34, "c": 2, "g": "Безкоштовні аудіокниги класики", "b": "LibriVox", "d": "", "v": "—", "p": "0", "u": "https://librivox.org/", "ul": "librivox.org", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 35, "c": 2, "g": "Цифрова бібліотека з позикою книжок", "b": "Open Library / Internet Archive", "d": "", "v": "—", "p": "0", "u": "https://openlibrary.org/", "ul": "openlibrary.org", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 36, "c": 2, "g": "Курси MIT", "b": "MIT OpenCourseWare", "d": "", "v": "—", "p": "0", "u": "https://ocw.mit.edu/", "ul": "ocw.mit.edu", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 37, "c": 3, "g": "Автомобіль + 27 iPhone 18 Pro", "b": "UPG, «Юпіджин заправляє бажання»", "d": "Заправка або покупка на АЗК за умовами", "v": "авто", "p": "ціна покупки", "u": "https://enkorr.ua/uk/news/upg_rozgra_avtomobl_27_iphone_u_mezhah_zimovo_akc/270325", "ul": "enkorr.ua", "dl": "17.12.2026–28.02.2027", "s": "ok", "t": ["buy", "draw"]}, {"n": 38, "c": 3, "g": "Chery Tiggo 4, iPhone 18 Pro («Супершанс»)", "b": "Аврора", "d": "Квиток за 50 бабликів (бонуси за покупки)", "v": "авто", "p": "бонуси", "u": "https://uapress.info/2026/12/17/avrora-supershans-rozihrash/", "ul": "uapress.info", "dl": "обмін до 23.12, ефір 28.12", "s": "ok", "t": ["buy", "draw"]}, {"n": 39, "c": 3, "g": "iPhone Duo, PS5 + гарантований подарунок за QR-сертифікат", "b": "АТБ, «Монстролови / Твій Монстрорік»", "d": "Покупки в АТБ", "v": "≈ 60 000 грн", "p": "ціна покупки", "u": "https://retailers.ua/news/tehnologii/atb-polyuye-na-monstriv-silpo-kliche-do-gogvortsu-7-svyatkovih-kampaniy-ukrayinskih-riteyleriv", "ul": "retailers.ua", "dl": "31.12.2026 / 12.01.2027", "s": "ok", "t": ["buy", "draw"]}, {"n": 40, "c": 3, "g": "iPhone 18 Pro («Golden Ticket»)", "b": "JRL", "d": "Реєстрація коду з покупки", "v": "≈ 55 000 грн", "p": "ціна покупки", "u": "https://jrl.in.ua/jrlsale", "ul": "jrl.in.ua/jrlsale", "dl": "коди до 28.12, розіграш 29.12", "s": "ok", "t": ["buy", "draw"]}, {"n": 41, "c": 3, "g": "10 × 10 000 грн", "b": "Нова пошта", "d": "Швидко забрати посилку з поштомата, мінімальної суми немає", "v": "10 000 грн", "p": "0", "u": "https://tehnofan.com.ua/2026/12/09/nova-poshta-daruye-po-10-000-hryven%CA%B9-za-otrymannya-posylok-yak-staty-odnym-iz-peremozhtsiv/", "ul": "tehnofan.com.ua", "dl": "до 31.12, переможці 08.01.2027", "s": "ok", "t": ["free", "draw"]}, {"n": 42, "c": 3, "g": "iPhone 18 Pro, смарт-годинники, светри", "b": "Pringles", "d": "Зареєструвати чек на акційні чипси", "v": "≈ 55 000 грн", "p": "≈ 100 грн", "u": "https://promoter.in.ua/akcii-s-prizami/", "ul": "promoter.in.ua", "dl": "20.12.2026 (завтра!)", "s": "ok", "t": ["buy", "draw"]}, {"n": 43, "c": 3, "g": "10 × 100 000 грн + гарантовані подарунки за коди", "b": "Lay's / Doritos / Cheetos / ХрумTeam", "d": "Коди з пачок у Telegram/Viber", "v": "100 000 грн", "p": "≈ 50 грн/пачка", "u": "https://bezkoshtovni-probniki.com.ua/lays-smakuy-vyhravay-podarunky-2026/", "ul": "bezkoshtovni-probniki.com.ua", "dl": "15.01.2027", "s": "ok", "t": ["buy", "draw"]}, {"n": 44, "c": 3, "g": "Частка з 2,5 млн бонусних гривень («Мандаринова ліга»)", "b": "VARUS", "d": "Гра в застосунку; +100 мандаринок за підписку на соцмережі", "v": "бонуси", "p": "0", "u": "https://varus.ua/blog/pravyla-akciyi-novorichna-gejmifikaciya-kamin-nozhici-papir", "ul": "varus.ua", "dl": "12.01.2027 (одне джерело каже 12.12, перевір)", "s": "ok", "t": ["reg", "draw"]}, {"n": 45, "c": 3, "g": "25 000 грн + 0,5% кешбеку на вхідні перекази", "b": "ПриватБанк", "d": "3+ вхідні перекази з інших банків від 2 500 грн", "v": "25 000 грн", "p": "0", "u": "https://socportal.info/ua/news/klienti-privatbanku-mozhut-otrimati-25-000-grn-za-popovnennya-kartki-umovi-programi/", "ul": "socportal.info", "dl": "25.12.2026", "s": "ok", "t": ["draw"]}, {"n": 46, "c": 3, "g": "Святкова гра «Гоґвортс» у застосунку", "b": "Сільпо", "d": "Застосунок «Сільпо»", "v": "уточнити", "p": "0", "u": "https://retailers.ua/news/tehnologii/atb-polyuye-na-monstriv-silpo-kliche-do-gogvortsu-7-svyatkovih-kampaniy-ukrayinskih-riteyleriv", "ul": "retailers.ua", "dl": "уточнити", "s": "warn", "t": ["reg", "draw"]}, {"n": 47, "c": 3, "g": "Цифровий адвент-календар із кешбек-бонусами", "b": "Фора Club", "d": "Застосунок «Фора»", "v": "до 5000 бонусів", "p": "0", "u": "https://retailers.ua/news/tehnologii/atb-polyuye-na-monstriv-silpo-kliche-do-gogvortsu-7-svyatkovih-kampaniy-ukrayinskih-riteyleriv", "ul": "retailers.ua", "dl": "грудень", "s": "warn", "t": ["reg"]}, {"n": 48, "c": 3, "g": "iPhone і павербанки за підключення автоплатежу", "b": "Lanet (Київ, інтернет)", "d": "Для абонентів", "v": "≈ 50 000 грн", "p": "0  (дати не перевірено)", "u": "https://www.lanet.ua/kyiv-satelity/promos/avtoplatizh-pidkliuchaite-iphone-ta-powerbank-vyhravaite/", "ul": "lanet.ua", "dl": "уточнити", "s": "warn", "t": ["draw"]}, {"n": 49, "c": 4, "g": "Безкоштовний пробник товару з позначкою Try It First", "b": "Notino", "d": "Замовити товар, пробник додадуть", "v": "≈ 100–300 грн", "p": "0 до замовлення", "u": "https://www.notino.ua/try-it-first/", "ul": "notino.ua/try-it-first", "dl": "постійно", "s": "ok", "t": ["buy"]}, {"n": 50, "c": 4, "g": "Адвент-сюрпризи в застосунку: подарунки до замовлення, безкоштовна доставка", "b": "Notino", "d": "Застосунок Notino, відкривати щодня", "v": "залежить від дня", "p": "0", "u": "https://badseller.net/discounts/notino", "ul": "badseller.net/discounts/notino", "dl": "24.12.2026", "s": "ok", "t": ["reg"]}, {"n": 51, "c": 4, "g": "Промокод christmasapp: −20% від 500 грн", "b": "Notino", "d": "Ввести в застосунку", "v": "−20%", "p": "—  (агрегатор, перевірено 14.12)", "u": "https://badseller.net/discounts/notino", "ul": "badseller.net/discounts/notino", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 52, "c": 4, "g": "Ароматний подарунок на вибір при замовленні Sol de Janeiro від 2 400 грн", "b": "Notino", "d": "", "v": "≈ 500–900 грн", "p": "0 до покупки", "u": "https://promokod.pravda.com.ua/shops/notino", "ul": "promokod.pravda.com.ua/shops/notino", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 53, "c": 4, "g": "Тріо подарунків при замовленні від 3 100 грн", "b": "Notino", "d": "", "v": "≈ 600+ грн", "p": "0 до покупки", "u": "https://www.liga.net/promocode/ua/shops/notino-ua", "ul": "liga.net", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 54, "c": 4, "g": "До 3 безкоштовних пробників у замовлення", "b": "Naturalica", "d": "Оплачуєш тільки доставку", "v": "≈ 150 грн", "p": "0", "u": "https://naturalica.com.ua/ua/catalog/probniki/", "ul": "naturalica.com.ua", "dl": "постійно", "s": "ok", "t": ["buy"]}, {"n": 55, "c": 4, "g": "Пробник або тканинна маска до кожного замовлення", "b": "Sweetness", "d": "", "v": "≈ 50–100 грн", "p": "0", "u": "https://sweetness.com.ua/uk/265-bezkoshtovni-testeri-u-podarunok-do-vashikh-zamovlen", "ul": "sweetness.com.ua", "dl": "постійно", "s": "ok", "t": ["buy"]}, {"n": 56, "c": 4, "g": "1 подарунок від 449 грн, 2 подарунки від 749 грн", "b": "Yves Rocher", "d": "Замовлення на сайті", "v": "≈ 200–600 грн", "p": "0 до покупки", "u": "https://www.yves-rocher.ua/uk/podarunki/dla-kogo/dla-nei/c/61100", "ul": "yves-rocher.ua", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 57, "c": 4, "g": "Новорічні знижки до −40/−50% + безкоштовна доставка від 380 грн", "b": "Brocard", "d": "", "v": "−40–50%", "p": "—", "u": "https://www.brocard.ua/ua/promotion/new-year", "ul": "brocard.ua/ua/promotion/new-year", "dl": "25.12.2026", "s": "ok", "t": ["buy"]}, {"n": 58, "c": 4, "g": "Безкоштовна доставка Новою поштою від 249 грн", "b": "EVA", "d": "Оплачене онлайн-замовлення", "v": "≈ 80 грн", "p": "0", "u": "https://novaposhta.ua/promotions/", "ul": "novaposhta.ua/promotions", "dl": "31.12.2026", "s": "ok", "t": ["buy"]}, {"n": 59, "c": 4, "g": "Клуб експертів: безкоштовні засоби на тестування", "b": "NIVEA", "d": "Анкета й відгуки", "v": "≈ 200–500 грн за посилку", "p": "0", "u": "https://bezkoshtovni-probniki.com.ua/", "ul": "bezkoshtovni-probniki.com.ua", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 60, "c": 4, "g": "Набори Garnier, CeraVe, Elseve на тестування", "b": "BEAUTY CROWD", "d": "Профіль на платформі, подаватися на кампанії", "v": "≈ 300–800 грн", "p": "0  (у грудні активних кампаній не знайшов)", "u": "https://promoter.in.ua/testuvannya-kosmetychnykh-zasobiv-vid-beauty-crowd/", "ul": "promoter.in.ua", "dl": "стежити", "s": "perm", "t": ["reg", "draw"]}, {"n": 61, "c": 4, "g": "Бонусні подарунки до замовлення", "b": "MAKEUP", "d": "Промокод зі сторінки акцій", "v": "≈ 200+ грн", "p": "0 до покупки", "u": "https://www.promokod.com.ua/shop/makeup.com.ua", "ul": "promokod.com.ua/shop/makeup.com.ua", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 62, "c": 4, "g": "1000 балів у день народження", "b": "Watsons Club", "d": "Вказати дату народження", "v": "≈ 100 грн", "p": "0  (джерело 2021 року)", "u": "https://paul.osin.cx.ua/articles/vatsons-znizhki-na-den-narodzhennja.html", "ul": "paul.osin.cx.ua", "dl": "до ДН", "s": "warn", "t": ["reg"]}, {"n": 63, "c": 4, "g": "Набори пробників до аптечної косметики", "b": "ROZETKA", "d": "Покупка аптечної косметики на певну суму", "v": "≈ 200 грн", "p": "0", "u": "https://bezkoshtovni-probniki.com.ua/", "ul": "bezkoshtovni-probniki.com.ua", "dl": "залежить від бренду", "s": "warn", "t": ["buy"]}, {"n": 64, "c": 4, "g": "Агрегатор свіжих безкоштовних пробників і тестувань (раз на тиждень)", "b": "bezkoshtovni-probniki / promoter.in.ua", "d": "Стежити", "v": "—", "p": "0", "u": "https://promoter.in.ua/testirovaniya/ua/", "ul": "promoter.in.ua", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 65, "c": 5, "g": "Напій або десерт до дня народження (±7 днів)", "b": "Aroma Kava", "d": "Застосунок, вказати дату ДН", "v": "≈ 80–120 грн", "p": "0", "u": "https://aromakava.ua/en/akciji", "ul": "aromakava.ua/akciji", "dl": "твій ДН", "s": "ok", "t": ["reg"]}, {"n": 66, "c": 5, "g": "Квиток у кіно до дня народження", "b": "Планета Кіно", "d": "Клуб, підтверджена пошта, дата ДН, активність за пів року", "v": "≈ 200–350 грн", "p": "1 грн", "u": "https://planetakino.ua/club/", "ul": "planetakino.ua/club", "dl": "ДН + 7 днів", "s": "ok", "t": ["reg"]}, {"n": 67, "c": 5, "g": "Обмін бонусів на квитки, попкорн, напої", "b": "Планета Кіно", "d": "1 грн = 1 бонус", "v": "квиток від 2500 бонусів", "p": "1 грн", "u": "https://planetakino.ua/discounts/", "ul": "planetakino.ua/discounts", "dl": "постійно", "s": "ok", "t": ["reg"]}, {"n": 68, "c": 5, "g": "Мелена кава + подвійні КСДкоїни на ДН", "b": "КСД (книгарні)", "d": "Програма КСД+", "v": "≈ 150 грн", "p": "0", "u": "https://ksd.ua/loyalty-program", "ul": "ksd.ua/loyalty-program", "dl": "ДН + 4 дні", "s": "ok", "t": ["reg"]}, {"n": 69, "c": 5, "g": "Безкоштовне пакування подарунків", "b": "Сільпо (10 супермаркетів)", "d": "Прийти з подарунками", "v": "≈ 100–200 грн", "p": "0", "u": "https://jerelo.com.ua/ekonomika/2026/12/17/silpo-z-18-grudnya-bezkoshtovno-pakuvatyme-rizdvyani-podarunky-adresy-supermarketiv-ta-umovy-akcziyi/", "ul": "jerelo.com.ua", "dl": "18–20.12.2026", "s": "ok", "t": ["free"]}, {"n": 70, "c": 5, "g": "Вітальні ваучери для нових користувачів (Біг Мак зі знижкою тощо)", "b": "McDonald's", "d": "Застосунок, розділ «Ваучери»", "v": "≈ 100 грн", "p": "зі знижкою  (офіційні правила знайшов лише до 01.09)", "u": "https://www.mcdonalds.com/ua/uk-ua.html", "ul": "mcdonalds.com/ua", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 71, "c": 5, "g": "−30% на перше замовлення (до 167 грн)", "b": "Bolt Food", "d": "Промокод нового користувача", "v": "до 167 грн", "p": "—", "u": "https://promokod.pravda.com.ua/shops/bolt", "ul": "promokod.pravda.com.ua/shops/bolt", "dl": "14 днів після активації", "s": "warn", "t": ["reg"]}, {"n": 72, "c": 5, "g": "Безкоштовна доставка перших 3 замовлень або 100 грн на перше", "b": "Glovo", "d": "", "v": "≈ 150–250 грн", "p": "—", "u": "https://www.akciya.kyiv.ua/store/glovo/", "ul": "akciya.kyiv.ua/store/glovo", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 73, "c": 5, "g": "Безкоштовна доставка для замовлень із піцою", "b": "Domino's", "d": "", "v": "≈ 60 грн", "p": "—", "u": "https://dominos.ua/en/lviv/promotions/", "ul": "dominos.ua/en/lviv/promotions", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 74, "c": 5, "g": "Безкоштовні тестові набори корму (для власників кошенят, цуценят, стерилізованих котів)", "b": "Purina ONE / Pro Plan", "d": "Анкета на сайті", "v": "≈ 200–400 грн", "p": "0", "u": "https://t.me/s/promo_ukr?before=2579", "ul": "t.me/s/promo_ukr", "dl": "25.12 / 31.12.2026", "s": "warn", "t": ["reg"]}, {"n": 75, "c": 5, "g": "Перший тиждень фітнесу за 1 грн", "b": "APOLLO NEXT 021 (ARENA City, Київ)", "d": "", "v": "≈ 800–1200 грн", "p": "1 грн", "u": "https://apollo.online/clubs/apollo-next-021-arena-city/", "ul": "apollo.online", "dl": "31.12.2026", "s": "ok", "t": ["reg"]}, {"n": 76, "c": 5, "g": "Безкоштовні тренування для військових у відпустці", "b": "Sport Life", "d": "Програма «Відновлення»", "v": "≈ 1500 грн/міс", "p": "0", "u": "https://usionline.com/post/14136", "ul": "usionline.com", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 77, "c": 5, "g": "Перше пробне тренування з інструктором", "b": "APOLLO", "d": "", "v": "≈ 300–500 грн", "p": "0", "u": "https://www.liga.net/promocode/ua/shops/apollo", "ul": "liga.net", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 78, "c": 6, "g": "100 грн (бонусами Cash'u) за відкриття й активацію картки", "b": "Sense Bank", "d": "", "v": "100 грн", "p": "0", "u": "https://theprofit.com.ua/finansy-uk/hroshi-za-reiestratsiiu-z-vyvodom-na-kartu/", "ul": "theprofit.com.ua", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 79, "c": 6, "g": "50–150 грн за реєстрацію", "b": "izibank", "d": "", "v": "50–150 грн", "p": "0", "u": "https://fraza.ua/groshi-ta-bonusy-za-reyestracziyu-u-2026-roczi-hto-realno-platyt/", "ul": "fraza.ua", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 80, "c": 6, "g": "100–300 грн за картку (перша покупка від 100 грн)", "b": "ПУМБ", "d": "", "v": "100–300 грн", "p": "0", "u": "https://fraza.ua/groshi-ta-bonusy-za-reyestracziyu-u-2026-roczi-hto-realno-platyt/", "ul": "fraza.ua", "dl": "уточнити", "s": "warn", "t": ["reg"]}, {"n": 81, "c": 6, "g": "1000 грн пенсіонерам за переведення пенсії (корисно для батьків чи бабусь)", "b": "monobank", "d": "Вперше перевести пенсію в mono", "v": "1000 грн", "p": "0", "u": "https://news.dtkt.ua/labor/pensions/117206-pensioneri-mozut-otrimati-1000-grn-vid-monobank-za-perevedennia-pensiyi-do-banku-u-grudni-2026-r", "ul": "news.dtkt.ua", "dl": "31.12.2026", "s": "ok", "t": ["reg"]}, {"n": 82, "c": 6, "g": "10% кешбеку на підписки на ШІ (ChatGPT, Claude тощо)", "b": "monobank", "d": "Обрати категорію", "v": "−10%", "p": "—", "u": "https://tehnofan.com.ua/2026/11/02/monobank-povertaye-hroshi-za-pidpysky-na-shtuchnyy-intelekt-skil%CA%B9ky-mozhna-ekonomyty/", "ul": "tehnofan.com.ua", "dl": "31.12.2026", "s": "ok", "t": []}, {"n": 83, "c": 6, "g": "«Національний кешбек»: покупки ще зараховуються", "b": "Держава / Дія", "d": "Картка банку-учасника", "v": "до 10%", "p": "—  виплати за листопад–грудень під питанням, з 2027 програму закривають", "u": "https://7eminar.ua/news/14664-programa-nacionalnii-kesbek-zakincilasya-xto-ne-otrimaje-viplati-vze-za", "ul": "7eminar.ua", "dl": "31.12.2026", "s": "warn", "t": ["reg"]}, {"n": 84, "c": 7, "g": "Зимовий розпродаж одягу, взуття, аксесуарів до −65%", "b": "ROZETKA", "d": "", "v": "до −65%", "p": "—", "u": "https://rozetka.com.ua/ua/promo/christmassale/", "ul": "rozetka.com.ua/ua/promo/christmassale", "dl": "20.12.2026", "s": "ok", "t": ["buy"]}, {"n": 85, "c": 7, "g": "Промокод DECEMBER: −25% від 3 500 грн", "b": "Answear", "d": "", "v": "−25%", "p": "—", "u": "https://badseller.net/discounts/answear", "ul": "badseller.net/discounts/answear", "dl": "31.12.2026", "s": "warn", "t": ["buy"]}, {"n": 86, "c": 7, "g": "−15% на перше замовлення за підписку на розсилку", "b": "Answear", "d": "", "v": "−15%", "p": "—", "u": "https://www.liga.net/promocode/ua/shops/answear-ua", "ul": "liga.net", "dl": "постійно", "s": "warn", "t": ["buy", "reg"]}, {"n": 87, "c": 7, "g": "−25% на перше замовлення в застосунку", "b": "Sinsay", "d": "", "v": "−25%", "p": "—", "u": "https://www.megakupony.com.ua/mahazyny/sinsay", "ul": "megakupony.com.ua", "dl": "уточнити", "s": "warn", "t": ["buy", "reg"]}, {"n": 88, "c": 7, "g": "1+1=3 на медтовари", "b": "Подорожник", "d": "Третій товар у подарунок", "v": "≈ −33%", "p": "—", "u": "https://podorozhnyk.ua/promo/lokalne-promo-113-01122026-31122026/", "ul": "podorozhnyk.ua", "dl": "31.12.2026", "s": "ok", "t": ["buy"]}, {"n": 89, "c": 7, "g": "50 грн на бонусний рахунок за покупку від 800 грн", "b": "Аптека Низьких Цін", "d": "", "v": "50 грн", "p": "—", "u": "https://www.picodi.com/ua/aptekanizkihcen", "ul": "picodi.com/ua/aptekanizkihcen", "dl": "01.02.2027", "s": "warn", "t": ["buy"]}, {"n": 90, "c": 7, "g": "Автобус Київ–Варшава −50% (Openline)", "b": "Busfor", "d": "", "v": "≈ 700–900 грн", "p": "половина ціни", "u": "https://busfor.ua/uk/discounts", "ul": "busfor.ua/uk/discounts", "dl": "виїзд 20.12", "s": "warn", "t": ["buy"]}, {"n": 91, "c": 7, "g": "−50% на другий квиток в одному замовленні", "b": "Busfor", "d": "", "v": "−50%", "p": "—", "u": "https://www.promokod.com.ua/shop/busfor.ua", "ul": "promokod.com.ua/shop/busfor.ua", "dl": "уточнити", "s": "warn", "t": ["buy"]}, {"n": 92, "c": 7, "g": "−50% на поїзди для студентів (плацкарт, 2-й і 3-й клас)", "b": "Укрзалізниця", "d": "Студентський квиток", "v": "−50%", "p": "—", "u": "https://informator.ua/uk/ukrzaliznicya-rozpovila-hto-maye-pravo-na-bezkoshtovni-kvitki-ta-znizhki-u-grudni", "ul": "informator.ua", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 93, "c": 7, "g": "−10% на квитки, куплені у вівторок і середу", "b": "Укрзалізниця", "d": "", "v": "−10%", "p": "—", "u": "https://transport.novyny.live/deshevshi-kvitki-na-poyizd-uz-iaki-dni-tizhnia-obirati-dlia-vigidnikh-poyizdok-355710.html", "ul": "transport.novyny.live", "dl": "постійно", "s": "ok", "t": ["buy"]}, {"n": 94, "c": 7, "g": "Безкоштовна доставка за кордон із набором (партнерська акція)", "b": "Nova Post", "d": "", "v": "≈ 300+ грн", "p": "0", "u": "https://novaposhta.ua/promotions/", "ul": "novaposhta.ua/promotions", "dl": "31.12.2026", "s": "warn", "t": ["buy"]}, {"n": 95, "c": 7, "g": "Ціни до −47% на алкоголь до Нового року", "b": "ROZETKA", "d": "18+", "v": "до −47%", "p": "—", "u": "https://rozetka.com.ua/ua/promo/nysalealco/", "ul": "rozetka.com.ua/ua/promo/nysalealco", "dl": "31.12.2026", "s": "ok", "t": ["buy"]}, {"n": 96, "c": 8, "g": "Вказати дату народження в усіх застосунках лояльності (Aroma, Планета Кіно, КСД, Watsons, EVA, Сільпо)", "b": "різні", "d": "15 хвилин налаштувань: у ДН отримуєш каву, кіно, бонуси", "v": "≈ 500–1000 грн/рік", "p": "0", "u": "", "ul": "—", "dl": "до ДН", "s": "perm", "t": ["reg"]}, {"n": 97, "c": 8, "g": "Telegram-канал «Халява» з добірками безкоштовних зразків", "b": "promo_ukr", "d": "Підписатися", "v": "—", "p": "0", "u": "https://t.me/s/promo_ukr", "ul": "t.me/s/promo_ukr", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 98, "c": 8, "g": "Офіційний список акцій партнерів (безкоштовна доставка EVA, ZOOVET та ін.)", "b": "Нова пошта", "d": "Переглядати раз на місяць", "v": "—", "p": "0", "u": "https://novaposhta.ua/promotions/", "ul": "novaposhta.ua/promotions", "dl": "постійно", "s": "perm", "t": ["free"]}, {"n": 99, "c": 8, "g": "Подарункові ваучери за відгуки та анкети (Клуб NIVEA, BEAUTY CROWD)", "b": "бренди", "d": "Чесно писати відгуки: посилок стає більше", "v": "≈ 1000+ грн/рік", "p": "0", "u": "", "ul": "див. № 59–60", "dl": "постійно", "s": "perm", "t": ["reg"]}, {"n": 100, "c": 8, "g": "Розіграші в застосунках супермаркетів (VARUS, Фора, Сільпо, АТБ)", "b": "мережі", "d": "Встановити всі 4 застосунки і щодня тапати ігри", "v": "бонуси й техніка", "p": "0", "u": "", "ul": "див. № 39, 44, 46, 47", "dl": "до 12.01.2027", "s": "ok", "t": ["reg"]}]};
+const TAGS = {free:'Безкоштовно',buy:'Потрібна покупка',reg:'Реєстрація',draw:'Розіграш'};
+const REL = {ok:'підтверджено',warn:'перевір',perm:'постійно'};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $ = id => document.getElementById(id);
+let st = {q:'', rel:'', hide:false, tag:'', cat:-1, got:{}};
+try { Object.assign(st, JSON.parse(localStorage.getItem('santa100') || '{}')); } catch(e) {}
+const save = () => { try { localStorage.setItem('santa100', JSON.stringify(st)); } catch(e) {} };
+
+const now = new Date(); const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+function endDate(s){
+  const part = s.includes('–') ? s.split('–').pop() : s;
+  const m = part.match(/(\d{2})\.(\d{2})(?:\.(\d{4}))?/);
+  if (!m) return null;
+  return new Date(m[3] ? +m[3] : (+m[2] < 6 ? 2027 : 2026), +m[2]-1, +m[1]);
+}
+DATA.items.forEach(i => { const d = endDate(i.dl); i.days = d ? Math.round((d - today)/864e5) : null; });
+
+const it = DATA.items;
+$('stats').innerHTML = [
+  [it.length, 'знахідок'],
+  [it.filter(i => i.t.includes('free') || /^0/.test(i.p) || /^\$0/.test(i.p)).length, 'за 0 грн'],
+  [it.filter(i => i.t.includes('draw')).length, 'розіграшів'],
+  [it.filter(i => i.days !== null && i.days >= 0 && i.days <= 12).length, 'закінчуються до НР']
+].map(([b,s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+$('flakes').innerHTML = Array.from({length:40}, (_, k) => {
+  const x = (k*137)%1200, y = (k*71)%500, r = 1.5 + (k%4);
+  return `<circle class="flake" style="animation-delay:-${(k%9)}s" cx="${x}" cy="${y}" r="${r}"/>`;
+}).join('');
+
+$('tagbar').innerHTML = [['', 'Усі умови'], ...Object.entries(TAGS)].map(([k,v]) => `<button class="chip" data-tag="${k}">${v}</button>`).join('');
+$('catbar').innerHTML = [`<button class="chip" data-cat="-1">Усі категорії</button>`, ...DATA.cats.map((c,k) => `<button class="chip" data-cat="${k}">${esc(c)}</button>`)].join('');
+
+function visible(){
+  const q = st.q.trim().toLowerCase();
+  return it.filter(i =>
+    (!q || [i.g,i.b,i.d,i.v,i.p,i.dl].join(' ').toLowerCase().includes(q)) &&
+    (!st.rel || i.s === st.rel) &&
+    (!st.tag || i.t.includes(st.tag)) &&
+    (st.cat < 0 || i.c === st.cat) &&
+    (!st.hide || !st.got[i.n]));
+}
+function card(i){
+  const urgent = i.days !== null && i.days >= 0 && i.days <= 3;
+  const freeP = /^(0|\$0|1 грн)/.test(i.p);
+  return `<article class="card${st.got[i.n] ? ' done' : ''}">
+<div class="top"><span class="num">${i.n}</span><div><p class="g">${esc(i.g)}</p><span class="b">${esc(i.b)}</span></div></div>
+<p class="d">${esc(i.d)}</p>
+<div class="tags">${i.t.map(t => `<span class="tag ${t}">${TAGS[t]}</span>`).join('')}${i.s ? `<span class="tag ${i.s}">${REL[i.s]}</span>` : ''}</div>
+<dl class="meta">
+<div><dt>Реальна вартість</dt><dd>${esc(i.v)}</dd></div>
+<div><dt>Ціна для мене</dt><dd class="${freeP ? 'free' : ''}">${esc(i.p)}</dd></div>
+<div style="grid-column:1/-1"><dt>Дедлайн</dt><dd class="${urgent ? 'urgent' : ''}">${esc(i.dl)}${urgent ? ' · горить' : ''}</dd></div>
+</dl>
+<div class="foot">${i.u ? `<a href="${esc(i.u)}" target="_blank" rel="noopener">${esc(i.ul)} ↗</a>` : `<span class="b">${esc(i.ul)}</span>`}
+<label class="got"><input type="checkbox" data-got="${i.n}" ${st.got[i.n] ? 'checked' : ''}> Отримано</label></div>
+</article>`;
+}
+function render(){
+  $('q').value = st.q; $('rel').value = st.rel; $('hide').checked = st.hide;
+  document.querySelectorAll('[data-tag]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tag === st.tag));
+  document.querySelectorAll('[data-cat]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.cat === st.cat));
+  const v = visible();
+  const got = Object.values(st.got).filter(Boolean).length;
+  $('count').textContent = `Показано ${v.length} з ${it.length} · отримано ${got}`;
+  $('list').innerHTML = v.length ? DATA.cats.map((c,k) => {
+    const rows = v.filter(i => i.c === k);
+    return rows.length ? `<h2>${esc(c)} <small>${rows.length}</small></h2><div class="grid">${rows.map(card).join('')}</div>` : '';
+  }).join('') : '<p class="empty">Нічого не знайшлося. Спробуй інший фільтр.</p>';
+}
+$('q').addEventListener('input', e => { st.q = e.target.value; save(); render(); e.target.focus(); });
+$('rel').addEventListener('change', e => { st.rel = e.target.value; save(); render(); });
+$('hide').addEventListener('change', e => { st.hide = e.target.checked; save(); render(); });
+$('tagbar').addEventListener('click', e => { const b = e.target.closest('[data-tag]'); if (b) { st.tag = b.dataset.tag; save(); render(); } });
+$('catbar').addEventListener('click', e => { const b = e.target.closest('[data-cat]'); if (b) { st.cat = +b.dataset.cat; save(); render(); } });
+$('list').addEventListener('change', e => { const n = e.target.dataset.got; if (n) { st.got[n] = e.target.checked; save(); render(); } });
+addEventListener('claude:export', e => e.detail.setRows('#list', it.map(i => ({
+  '№': String(i.n), 'Категорія': DATA.cats[i.c], 'Подарунок': i.g, 'Бренд / магазин': i.b, 'Що зробити': i.d,
+  'Умови': i.t.map(t => TAGS[t]).join(', '), 'Надійність': REL[i.s] || '', 'Реальна вартість': i.v, 'Ціна для мене': i.p,
+  'Посилання': i.u || i.ul, 'Дедлайн': i.dl, 'Отримано': st.got[i.n] ? 'так' : 'ні'}))));
+render();
+}
+</script>
+</body>
+</html>
